@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>通德學校陳Sir・升中面試模擬室</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            background-color: #d1d7db; /* WhatsApp 桌面版外圍背景色 */
+        }
+
+        /* 模擬 WhatsApp 經典聊天背景紋理 */
+        .whatsapp-bg {
+            background-color: #efeae2;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px), radial-gradient(#cbd5e1 1px, #efeae2 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* 隱藏捲軸但保持可捲動 (分類橫向滑動列) */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 自訂對話區捲軸 */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+
+        /* 氣泡尾巴效果 */
+        .bubble-left {
+            border-top-left-radius: 0px;
+        }
+        .bubble-right {
+            border-top-right-radius: 0px;
+        }
+
+        /* 錄音脈衝動畫 */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        .recording-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background-color: #ef4444;
+            animation: pulse-ring 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            z-index: -1;
+        }
+
+        /* 朗讀聲波跳動動畫 */
+        @keyframes sound-wave {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1.2); }
+        }
+        .speaking-bars span {
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background-color: currentColor;
+            border-radius: 2px;
+            animation: sound-wave 0.7s ease-in-out infinite;
+        }
+        .speaking-bars span:nth-child(2) { animation-delay: 0.15s; }
+        .speaking-bars span:nth-child(3) { animation-delay: 0.3s; }
+
+        /* 跨平台安全區域與上下留白設定 */
+        .app-shell {
+            height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        @media (min-width: 768px) {
+            .app-shell {
+                padding-top: 2rem;    /* iPad 與電腦版上方留白 */
+                padding-bottom: 2rem; /* iPad 與電腦版下方留白 */
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-800 overflow-hidden select-none sm:select-auto">
+
+    <!-- 系統提示框 (取代 alert) -->
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-sm pointer-events-none"></div>
+
+    <!-- 跨平台主容器：手機全螢幕(含上下安全留白)、iPad與電腦居中卡片式呈現 -->
+    <div class="app-shell w-full flex justify-center items-center">
+        <div class="w-full max-w-3xl h-full bg-white md:rounded-3xl md:shadow-2xl md:border md:border-slate-300/80 flex flex-col overflow-hidden relative">
+
+            <!-- ==========================================
+                 1. 頂部 WhatsApp 聯絡人列 (通德學校陳Sir)
+                 ========================================== -->
+            <header class="bg-[#075E54] text-white px-4 pt-3 pb-3 sm:px-6 sm:pt-4 sm:pb-3.5 flex items-center justify-between gap-2 shrink-0 shadow-sm z-20">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- 陳Sir 頭像 -->
+                    <div class="relative shrink-0">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-emerald-100 text-[#075E54] flex items-center justify-center font-bold text-lg border-2 border-emerald-300 shadow-inner">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-[#25D366] border-2 border-[#075E54] rounded-full"></span>
+                    </div>
+                    <!-- 聯絡人名稱與在線狀態 -->
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="font-bold text-base sm:text-lg truncate">通德學校陳Sir</h1>
+                            <i class="fas fa-check-circle text-[#25D366] text-xs" title="官方認證面試官"></i>
+                        </div>
+                        <p id="status-text" class="text-xs text-emerald-100/90 truncate">在線・升中面試一對一指導</p>
+                    </div>
+                </div>
+
+                <!-- 粵語 / English 語言切換膠囊 -->
+                <div class="flex bg-[#054c44] p-1 rounded-full border border-emerald-500/30 shrink-0">
+                    <button id="btn-lang-yue" onclick="setLanguage('yue')" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all bg-[#25D366] text-[#054c44] shadow-sm">
+                        粵語
+                    </button>
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition-all text-emerald-100 hover:text-white">
+                        English
+                    </button>
+                </div>
+            </header>
+
+            <!-- ==========================================
+                 2. 題型快速切換工具列 (橫向可滑動)
+                 ========================================== -->
+            <div class="bg-[#f0f2f5] border-b border-slate-200/90 px-3 py-2.5 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-10">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="category-bar">
+                    <button onclick="selectCategory('self')" data-cat="self" class="cat-btn active shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#075E54] text-white shadow-sm transition-all">
+                        <span class="cat-name-self">自我介紹</span>
+                    </button>
+                    <button onclick="selectCategory('school')" data-cat="school" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">
+                        <span class="cat-name-school">校園學習</span>
+                    </button>
+                    <button onclick="selectCategory('situational')" data-cat="situational" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">
+                        <span class="cat-name-situational">處境應變</span>
+                    </button>
+                    <button onclick="selectCategory('news')" data-cat="news" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">
+                        <span class="cat-name-news">時事價值觀</span>
+                    </button>
+                </div>
+
+                <!-- 換新題目按鈕 -->
+                <button onclick="generateQuestion()" id="btn-new-q" class="shrink-0 bg-white hover:bg-emerald-50 active:scale-95 text-[#075E54] border border-emerald-600/30 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5">
+                    <i class="fas fa-redo-alt text-xs"></i>
+                    <span id="btn-new-q-text">換一題</span>
+                </button>
+            </div>
+
+            <!-- ==========================================
+                 3. WhatsApp 聊天氣泡訊息區 (上下留有充裕空間)
+                 ========================================== -->
+            <main id="chat-container" class="whatsapp-bg flex-grow overflow-y-auto chat-scroll px-3 sm:px-6 pt-6 pb-8 flex flex-col gap-4">
+                
+                <!-- 系統安全提示條 -->
+                <div class="mx-auto bg-[#ffeecd] text-[#54656f] text-xs px-4 py-2 rounded-xl shadow-sm text-center max-w-md border border-amber-200/60 my-1">
+                    <i class="fas fa-lock text-[10px] mr-1"></i>
+                    <span id="welcome-banner">歡迎來到通德學校陳Sir面試室！請先完成開門禮儀，再開始面試。</span>
+                </div>
+
+                <!-- 面試禮儀：開門三步曲互動卡片 -->
+                <div id="etiquette-card" class="mx-auto w-full max-w-md bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 shadow-md border-2 border-emerald-200/90 transition-all duration-300">
+                    <div class="flex flex-col items-center text-center">
+                        <span id="etiquette-badge" class="inline-flex items-center gap-1.5 bg-emerald-100/90 text-[#075E54] text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full mb-2">
+                            🚪 面試禮儀：開門三步曲
+                        </span>
+                        <p id="etiquette-desc" class="text-xs sm:text-sm text-slate-500 mb-3.5">
+                            請按順序完成以下三個動作，先可以正式開始面試：
+                        </p>
+
+                        <!-- 三個順序步驟按鈕 -->
+                        <div class="grid grid-cols-3 gap-2.5 w-full">
+                            <!-- 步驟 1：敲門 -->
+                            <button id="step-btn-1" onclick="handleEtiquetteStep(1)" class="flex flex-col items-center justify-center py-3 px-2 rounded-xl border-2 border-[#075E54] bg-white text-[#075E54] shadow-sm active:scale-95 transition-all cursor-pointer">
+                                <span class="text-xl sm:text-2xl mb-1">✊🚪</span>
+                                <span id="step-label-1" class="text-xs sm:text-sm font-bold">1. 敲門</span>
+                            </button>
+
+                            <!-- 步驟 2：點頭 -->
+                            <button id="step-btn-2" onclick="handleEtiquetteStep(2)" disabled class="flex flex-col items-center justify-center py-3 px-2 rounded-xl border-2 border-slate-200 bg-slate-50/70 text-slate-400 transition-all cursor-not-allowed">
+                                <span class="text-xl sm:text-2xl mb-1 opacity-60" id="step-icon-2">🙇</span>
+                                <span id="step-label-2" class="text-xs sm:text-sm font-bold">2. 點頭</span>
+                            </button>
+
+                            <!-- 步驟 3：講早晨 -->
+                            <button id="step-btn-3" onclick="handleEtiquetteStep(3)" disabled class="flex flex-col items-center justify-center py-3 px-2 rounded-xl border-2 border-slate-200 bg-slate-50/70 text-slate-400 transition-all cursor-not-allowed">
+                                <span class="text-xl sm:text-2xl mb-1 opacity-60" id="step-icon-3">👋😊</span>
+                                <span id="step-label-3" class="text-xs sm:text-sm font-bold">3. 講早晨</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 動態訊息會插入在這裡 -->
+                <div id="messages-list" class="flex flex-col gap-4"></div>
+
+                <!-- 底部額外留白墊片，避免最後一則訊息貼住輸入框 -->
+                <div class="h-6 shrink-0"></div>
+            </main>
+
+            <!-- ==========================================
+                 4. 底部 WhatsApp 輸入欄 (上下充裕留白，方便手指點擊)
+                 ========================================== -->
+            <footer class="bg-[#f0f2f5] px-3 pt-3 pb-4 sm:px-5 sm:pt-3.5 sm:pb-5 border-t border-slate-200 shrink-0 z-20">
+                <div class="flex items-end gap-2 sm:gap-3 max-w-3xl mx-auto">
+                    
+                    <!-- 語音輸入按鈕 (左/右側大圓按鈕) -->
+                    <button onclick="toggleSpeechRecognition()" id="btn-mic" title="語音輸入" class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-rose-50 text-slate-600 border border-slate-200 shadow-sm flex items-center justify-center shrink-0 transition-all active:scale-95">
+                        <i class="fas fa-microphone text-lg"></i>
+                    </button>
+
+                    <!-- 白色圓角輸入框 -->
+                    <div class="flex-grow bg-white rounded-2xl border border-slate-200/90 shadow-sm px-3.5 py-2 flex items-center">
+                        <textarea id="student-answer" rows="1" class="w-full bg-transparent outline-none text-slate-800 text-sm sm:text-base resize-none max-h-28 leading-relaxed" placeholder="輸入你的回答給陳Sir..."></textarea>
+                    </div>
+
+                    <!-- WhatsApp 綠色發送按鈕 -->
+                    <button onclick="submitAnswer()" id="btn-submit" title="發送回答" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#00a884] hover:bg-[#008f6f] active:scale-95 text-white shadow-md flex items-center justify-center shrink-0 transition-all">
+                        <i class="fas fa-paper-plane text-base sm:text-lg"></i>
+                    </button>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 核心狀態與預設題庫設定
+        // ==========================================
+        const apiKey = ""; // 執行環境自動注入
+        let currentLang = 'yue'; // 'yue' (粵語) 或 'en' (English)
+        let currentCategory = 'self';
+        let currentQuestionText = "";
+        let isRecording = false;
+        let recognition = null;
+        let currentAudio = null;
+        let activeSpeakBtnId = null;
+        let currentUtterance = null; // 防止瀏覽器垃圾回收機制提早切斷朗讀
+        let etiquetteStep = 1; // 開門三步曲進度 (1:敲門, 2:點頭, 3:講早晨, 4:已完成)
+        // 預先載入系統語音列表 (解決 Chrome / Safari 首次讀取 voices 為空的問題)
+        let availableVoices = [];
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                availableVoices = window.speechSynthesis.getVoices();
+            }
+        }
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // 預設初始題庫
+        const defaultQuestions = {
+            yue: {
+                self: {
+                    question: "同學你好！我係通德學校陳Sir。請你用大約一分鐘介紹一下你自己，並講講你最喜歡的一個課外活動，點解你會鍾意佢？",
+                    hint: "陳Sir貼士：可以講下你嘅姓名、就讀小學、性格特點，同埋喺課外活動學到咩道理（例如團隊精神、堅持）。"
+                },
+                school: {
+                    question: "同學你好！你最喜歡小學邊一科？如果升上中學之後，遇到唔識嘅功課或者測驗成績唔理想，你會點樣處理？",
+                    hint: "陳Sir貼士：先講鍾意該科目嘅原因，再展示你積極主動解決學習困難嘅態度（例如請教老師、同同學討論）。"
+                },
+                situational: {
+                    question: "假設你同同學一齊做專題研習，但係有位組員成日唔交功課，亦都唔覆訊息，距離交功課仲有兩日，你會點做？",
+                    hint: "陳Sir貼士：展現你嘅溝通能力、責任感，同埋懂得喺適當時候搵老師幫手嘅成熟態度。"
+                },
+                news: {
+                    question: "而家好多學生都會用人工智能（AI）幫手做功課，你覺得學生用 AI 學習有咩好處同壞處？",
+                    hint: "陳Sir貼士：嘗試從正反兩面分析（好處：快速搵資料；壞處：容易依賴、缺乏獨立思考），最後講出自己嘅立場。"
+                }
+            },
+            en: {
+                self: {
+                    question: "Good morning! I am Mr. Chan from Tong Tak School. Could you please briefly introduce yourself and tell me about your favorite hobby?",
+                    hint: "Mr. Chan's Tip: Mention your name, primary school, personality traits, and what you have learned from your hobby."
+                },
+                school: {
+                    question: "Hello! What is your favorite subject at school, and how will you handle difficult homework when you enter secondary school?",
+                    hint: "Mr. Chan's Tip: Explain why you enjoy that subject, then show a positive attitude toward solving learning challenges."
+                },
+                situational: {
+                    question: "Imagine you see a new classmate sitting alone during recess and looking sad. What would you do?",
+                    hint: "Mr. Chan's Tip: Show empathy, friendliness, and willingness to help others feel welcome at school."
+                },
+                news: {
+                    question: "Nowadays, many students spend a lot of time on smartphones. Do you think this is good or bad for teenagers?",
+                    hint: "Mr. Chan's Tip: Discuss both advantages (staying connected, learning) and disadvantages (eye strain, distraction), then give your conclusion."
+                }
+            }
+        };
+
+        const uiText = {
+            yue: {
+                statusOnline: "在線・升中面試一對一指導",
+                statusTyping: "陳Sir 正在輸入中...",
+                catSelf: "自我介紹",
+                catSchool: "校園學習",
+                catSituational: "處境應變",
+                catNews: "時事價值觀",
+                btnNewQ: "換一題",
+                welcome: "歡迎來到通德學校陳Sir面試室！請先完成開門禮儀，再開始面試。",
+                etiquetteBadge: "🚪 面試禮儀：開門三步曲",
+                etiquetteDesc: "請按順序完成以下三個動作，先可以正式開始面試：",
+                etiquetteDone: "✅ 已完成開門禮儀！禮貌滿分！",
+                step1: "1. 敲門",
+                step2: "2. 點頭",
+                step3: "3. 講早晨",
+                placeholder: "輸入你的粵語回答給陳Sir...",
+                speakQ: "粵語朗讀題目",
+                speakModel: "粵語朗讀標準答案",
+                stopSpeak: "停止播放",
+                teacherName: "通德學校陳Sir",
+            studentName: "我 (考生)"
+        },
+        en: {
+            statusOnline: "Online • 1-on-1 Interview Coaching",
+            statusTyping: "Mr. Chan is typing...",
+            catSelf: "Self-Intro",
+            catSchool: "School Life",
+            catSituational: "Situational",
+            catNews: "Current Affairs",
+            btnNewQ: "New Q",
+            welcome: "Welcome to Mr. Chan's Interview Room! Complete the 3-step door etiquette first.",
+            etiquetteBadge: "🚪 Interview Etiquette: 3-Step Entry",
+            etiquetteDesc: "Please complete these 3 actions in order to begin the interview:",
+            etiquetteDone: "✅ Etiquette completed! Great first impression!",
+            step1: "1. Knock",
+            step2: "2. Nod",
+            step3: "3. Greet",
+            placeholder: "Type your English answer to Mr. Chan...",
+            speakQ: "Listen to Question (EN)",
+            speakModel: "Listen to Model Answer (EN)",
+            stopSpeak: "Stop",
+            teacherName: "Mr. Chan (Tong Tak School)",
+            studentName: "Me (Candidate)"
+        }
+    };
+
+    // ==========================================
+    // 2. 介面輔助工具 (Toast 提示框 & 時間格式 & 捲動)
+    // ==========================================
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        const bgColors = {
+            info: 'bg-slate-800/95 text-white',
+            error: 'bg-rose-600/95 text-white',
+            success: 'bg-emerald-700/95 text-white'
+        };
+        toast.className = `${bgColors[type] || bgColors.info} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-medium text-center backdrop-blur-sm transition-all duration-300 transform translate-y-0 opacity-100`;
+        toast.innerText = message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('opacity-0', '-translate-y-2');
+            setTimeout(() => toast.remove(), 300);
+        }, 3200);
+    }
+
+    function getCurrentTimeStr() {
+        const now = new Date();
+        return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function scrollToBottom() {
+        const chatContainer = document.getElementById('chat-container');
+        if (chatContainer) {
+            setTimeout(() => {
+                chatContainer.scrollTo({
+                    top: chatContainer.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }, 60);
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return "";
+        const div = document.createElement('div');
+        div.innerText = text;
+        return div.innerHTML;
+    }
+
+    // ==========================================
+    // 3. 語言切換與題型選擇
+    // ==========================================
+    function setLanguage(lang) {
+        stopAudio();
+        currentLang = lang;
+
+        // 更新頂部按鈕樣式
+        const btnYue = document.getElementById('btn-lang-yue');
+        const btnEn = document.getElementById('btn-lang-en');
+        if (lang === 'yue') {
+            btnYue.className = "px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all bg-[#25D366] text-[#054c44] shadow-sm";
+            btnEn.className = "px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition-all text-emerald-100 hover:text-white";
+        } else {
+            btnEn.className = "px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all bg-[#25D366] text-[#054c44] shadow-sm";
+            btnYue.className = "px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition-all text-emerald-100 hover:text-white";
+        }
+
+        // 更新介面文字
+        const t = uiText[lang];
+        document.getElementById('status-text').innerText = t.statusOnline;
+        document.querySelector('.cat-name-self').innerText = t.catSelf;
+        document.querySelector('.cat-name-school').innerText = t.catSchool;
+        document.querySelector('.cat-name-situational').innerText = t.catSituational;
+        document.querySelector('.cat-name-news').innerText = t.catNews;
+        document.getElementById('btn-new-q-text').innerText = t.btnNewQ;
+        document.getElementById('welcome-banner').innerText = t.welcome;
+        document.getElementById('student-answer').placeholder = t.placeholder;
+        updateEtiquetteLabels();
+
+        // 若已完成開門三步曲，切換語言後自動出該語言的新題目；否則提示完成禮儀
+        if (etiquetteStep > 3) {
+            loadDefaultQuestion();
+        }
+    }
+
+    // ==========================================
+    // 3.5 面試禮儀：開門三步曲互動邏輯
+    // ==========================================
+    function updateEtiquetteLabels() {
+        const t = uiText[currentLang];
+        const badge = document.getElementById('etiquette-badge');
+        const desc = document.getElementById('etiquette-desc');
+        if (badge) badge.innerText = t.etiquetteBadge;
+        if (desc) desc.innerText = etiquetteStep > 3 ? t.etiquetteDone : t.etiquetteDesc;
+
+        const l1 = document.getElementById('step-label-1');
+        const l2 = document.getElementById('step-label-2');
+        const l3 = document.getElementById('step-label-3');
+        if (l1) l1.innerText = etiquetteStep > 1 ? `✓ ${t.step1}` : t.step1;
+        if (l2) l2.innerText = etiquetteStep > 2 ? `✓ ${t.step2}` : t.step2;
+        if (l3) l3.innerText = etiquetteStep > 3 ? `✓ ${t.step3}` : t.step3;
+    }
+
+    function playKnockSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            [0, 0.16, 0.32].forEach((delay) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(140, ctx.currentTime + delay);
+                osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + delay + 0.09);
+                gain.gain.setValueAtTime(0.45, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + delay + 0.1);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + 0.11);
+            });
+        } catch (e) {}
+    }
+
+    function speakGreetingPhrase(phrase) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        const bestVoice = getBestVoice(currentLang);
+        if (bestVoice) {
+            utter.voice = bestVoice;
+            utter.lang = bestVoice.lang;
+        } else {
+            utter.lang = currentLang === 'yue' ? 'zh-HK' : 'en-GB';
+        }
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+    }
+
+    function handleEtiquetteStep(step) {
+        if (step !== etiquetteStep) return;
+        const t = uiText[currentLang];
+
+        const btnCurrent = document.getElementById(`step-btn-${step}`);
+        btnCurrent.disabled = true;
+        btnCurrent.className = "flex flex-col items-center justify-center py-3 px-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 transition-all";
+
+        if (step === 1) {
+            // 1. 敲門（發出三下敲門音效）
+            playKnockSound();
+            showToast(currentLang === 'yue' ? '叩、叩、叩！（禮貌敲門三下）' : 'Knock, knock, knock!', 'info');
+            etiquetteStep = 2;
+
+            const btn2 = document.getElementById('step-btn-2');
+            const icon2 = document.getElementById('step-icon-2');
+            btn2.disabled = false;
+            btn2.className = "flex flex-col items-center justify-center py-3 px-2 rounded-xl border-2 border-[#075E54] bg-white text-[#075E54] shadow-sm active:scale-95 transition-all cursor-pointer";
+            if (icon2) icon2.classList.remove('opacity-60');
+        } else if (step === 2) {
+            // 2. 點頭（微笑點頭致意）
+            showToast(currentLang === 'yue' ? '保持微笑，向陳Sir點頭致意！' : 'Smile and nod politely!', 'info');
+            etiquetteStep = 3;
+
+            const btn3 = document.getElementById('step-btn-3');
+            const icon3 = document.getElementById('step-icon-3');
+            btn3.disabled = false;
+            btn3.className = "flex flex-col items-center justify-center py-3 px-2 rounded-xl border-2 border-[#075E54] bg-white text-[#075E54] shadow-sm active:scale-95 transition-all cursor-pointer";
+            if (icon3) icon3.classList.remove('opacity-60');
+        } else if (step === 3) {
+            // 3. 講早晨（朗讀問候語並正式開啟陳Sir提問）
+            etiquetteStep = 4;
+            const greetText = currentLang === 'yue' ? '陳Sir早晨！' : 'Good morning, Mr. Chan!';
+            speakGreetingPhrase(greetText);
+            appendStudentAnswerBubble(greetText);
+            showToast(t.etiquetteDone, 'success');
+
+            const card = document.getElementById('etiquette-card');
+            if (card) {
+                card.classList.remove('border-emerald-200/90');
+                card.classList.add('border-emerald-400', 'bg-emerald-50/60');
+            }
+
+            // 稍停 0.6 秒後，陳Sir正式發問第一題
+            setTimeout(() => {
+                loadDefaultQuestion();
+            }, 600);
+        }
+
+        updateEtiquetteLabels();
+    }
+
+    function selectCategory(category) {
+        stopAudio();
+        currentCategory = category;
+
+        // 更新分類按鈕高亮狀態
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            if (btn.dataset.cat === category) {
+                btn.className = "cat-btn active shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#075E54] text-white shadow-sm transition-all";
+            } else {
+                btn.className = "cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all";
+            }
+        });
+
+        loadDefaultQuestion();
+    }
+
+    function loadDefaultQuestion() {
+        const qObj = defaultQuestions[currentLang][currentCategory];
+        currentQuestionText = qObj.question;
+        appendTeacherQuestionBubble(qObj.question, qObj.hint);
+    }
+
+    // ==========================================
+    // 4. 對話氣泡渲染 (陳Sir提問 / 學生回答 / AI點評與標準答案)
+    // ==========================================
+    function appendTeacherQuestionBubble(question, hint) {
+        const list = document.getElementById('messages-list');
+        const msgId = 'q-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        const textId = msgId + '-text';
+        const btnId = msgId + '-btn';
+        const t = uiText[currentLang];
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "flex flex-col items-start max-w-[90%] sm:max-w-[82%] animate-fade-in";
+
+        wrapper.innerHTML = `
+            <span class="text-[11px] font-bold text-[#075E54] ml-2 mb-1">${t.teacherName}</span>
+            <div class="bg-white text-slate-800 px-4 py-3 rounded-2xl bubble-left shadow-sm border border-slate-200/70 w-full">
+                <p id="${textId}" class="text-sm sm:text-base leading-relaxed font-medium text-slate-800">${escapeHtml(question)}</p>
+                
+                ${hint ? `
+                <div class="mt-2.5 bg-amber-50/90 border-l-4 border-amber-400 px-3 py-2 rounded-r-lg text-xs text-amber-900 leading-relaxed">
+                    ${escapeHtml(hint)}
+                </div>` : ''}
+
+                <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <button id="${btnId}" onclick="speakText('${textId}', '${btnId}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-[#075E54] text-xs font-bold transition-all">
+                        <i class="fas fa-volume-up speak-icon"></i>
+                        <span>${t.speakQ}</span>
+                    </button>
+                    <span class="text-[10px] text-slate-400">${getCurrentTimeStr()}</span>
+                </div>
+            </div>
+        `;
+
+        list.appendChild(wrapper);
+        scrollToBottom();
+    }
+
+    function appendStudentAnswerBubble(answerText) {
+        const list = document.getElementById('messages-list');
+        const t = uiText[currentLang];
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "flex flex-col items-end self-end max-w-[88%] sm:max-w-[80%]";
+
+        wrapper.innerHTML = `
+            <span class="text-[11px] font-medium text-slate-500 mr-2 mb-1">${t.studentName}</span>
+            <div class="bg-[#d9fdd3] text-slate-800 px-4 py-3 rounded-2xl bubble-right shadow-sm border border-emerald-200/80">
+                <p class="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">${escapeHtml(answerText)}</p>
+                <div class="mt-1.5 flex items-center justify-end gap-1 text-[10px] text-slate-500">
+                    <span>${getCurrentTimeStr()}</span>
+                    <i class="fas fa-check-double text-[#53bdeb]"></i>
+                </div>
+            </div>
+        `;
+
+        list.appendChild(wrapper);
+        scrollToBottom();
+    }
+
+    function appendFeedbackBubble(data) {
+        const list = document.getElementById('messages-list');
+        const msgId = 'fb-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        const modelTextId = msgId + '-model';
+        const btnId = msgId + '-btn';
+        const t = uiText[currentLang];
+
+        const isYue = currentLang === 'yue';
+        const labels = {
+            scoreTitle: isYue ? '面試表現評分' : 'Interview Score',
+            strengthsTitle: isYue ? '做得好嘅地方' : 'Strengths',
+            improveTitle: isYue ? '陳Sir改善建議' : 'Tips to Improve',
+            modelTitle: isYue ? '高分標準答案示範' : 'Model Answer',
+            vocabTitle: isYue ? '加分詞彙 / 句式' : 'Bonus Vocabulary'
+        };
+
+        const vocabHtml = (data.vocab || []).map(v => 
+            `<span class="inline-block bg-emerald-100/80 text-[#075E54] text-xs font-semibold px-2.5 py-1 rounded-lg">${escapeHtml(v)}</span>`
+        ).join(' ');
+
+        const wrapper = document.createElement('div');
+        wrapper.className = "flex flex-col items-start max-w-[94%] sm:max-w-[86%]";
+
+        wrapper.innerHTML = `
+            <span class="text-[11px] font-bold text-[#075E54] ml-2 mb-1">${t.teacherName}・點評報告</span>
+            <div class="bg-white text-slate-800 px-4 py-4 rounded-2xl bubble-left shadow-md border border-emerald-200/80 w-full space-y-3">
+                
+                <!-- 評分徽章 -->
+                <div class="flex items-center justify-between bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-200/70">
+                    <span class="text-xs sm:text-sm font-bold text-[#075E54]">
+                        <i class="fas fa-award text-amber-500 mr-1.5"></i>${labels.scoreTitle}
+                    </span>
+                    <span class="text-base sm:text-lg font-extrabold text-[#00a884]">${escapeHtml(String(data.score))} / 100</span>
+                </div>
+
+                <!-- 優點與改善建議 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <div class="font-bold text-emerald-700 mb-1"><i class="fas fa-thumbs-up mr-1"></i>${labels.strengthsTitle}</div>
+                        <p class="text-slate-700 leading-relaxed">${escapeHtml(data.strengths)}</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <div class="font-bold text-amber-700 mb-1"><i class="fas fa-lightbulb mr-1"></i>${labels.improveTitle}</div>
+                        <p class="text-slate-700 leading-relaxed">${escapeHtml(data.improvements)}</p>
+                    </div>
+                </div>
+
+                <!-- 標準答案區 (附朗讀按鈕) -->
+                <div class="bg-[#f0fdf4] border border-emerald-300/70 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold text-[#075E54] uppercase tracking-wide">
+                            <i class="fas fa-star text-amber-400 mr-1"></i>${labels.modelTitle}
+                        </span>
+                        <button id="${btnId}" onclick="speakText('${modelTextId}', '${btnId}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#00a884] hover:bg-[#008f6f] active:scale-95 text-white text-xs font-bold shadow-sm transition-all">
+                            <i class="fas fa-volume-up speak-icon"></i>
+                            <span>${t.speakModel}</span>
+                        </button>
+                    </div>
+                    <p id="${modelTextId}" class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">${escapeHtml(data.modelAnswer)}</p>
+                </div>
+
+                <!-- 加分詞彙 -->
+                ${vocabHtml ? `
+                <div>
+                    <div class="text-xs font-bold text-slate-500 mb-1.5">${labels.vocabTitle}：</div>
+                    <div class="flex flex-wrap gap-1.5">${vocabHtml}</div>
+                </div>` : ''}
+
+                <div class="text-right text-[10px] text-slate-400 pt-1">${getCurrentTimeStr()}</div>
+            </div>
+        `;
+
+        list.appendChild(wrapper);
+        scrollToBottom();
+    }
+
+    // ==========================================
+    // 5. 呼叫 Gemini API 出新題目 & 批改回答 (含備援機制)
+    // ==========================================
+    async function callGeminiWithRetry(payload, maxRetries = 2) {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } catch (err) {
+                if (attempt === maxRetries) throw err;
+                await new Promise(r => setTimeout(r, 800 * Math.pow(2, attempt)));
+            }
+        }
+    }
+
+    async function generateQuestion() {
+        stopAudio();
+        const btnNew = document.getElementById('btn-new-q');
+        const statusEl = document.getElementById('status-text');
+        const t = uiText[currentLang];
+
+        btnNew.disabled = true;
+        btnNew.classList.add('opacity-60');
+        statusEl.innerText = t.statusTyping;
+
+        const catMap = {
+            self: currentLang === 'yue' ? '自我介紹、個人性格與課外活動興趣' : 'Self-introduction, personality, and hobbies',
+            school: currentLang === 'yue' ? '小學學習生活、最喜歡科目與面對學業困難' : 'School life, favorite subjects, and handling academic challenges',
+            situational: currentLang === 'yue' ? '校園人際關係、團隊合作與突發處境應變' : 'School teamwork, peer relationships, and situational problem-solving',
+            news: currentLang === 'yue' ? '青少年生活習慣、科技應用與正向價值觀' : 'Teenager lifestyle, technology use, and positive values'
+        };
+
+        const prompt = currentLang === 'yue'
+            ? `你現在是香港「通德學校陳Sir」，一位親切、專業的升中面試考官。請出一條適合香港小六學生準備升中面試的【粵語】題目，主題範疇為：「${catMap[currentCategory]}」。請用自然親切的香港廣東話口語提問（開頭可以稱呼「同學」），並提供一句簡短的答題貼士。`
+            : `You are Mr. Chan from Tong Tak School in Hong Kong, a warm and experienced secondary school admissions interviewer. Generate ONE interview question in English for a Primary 6 student preparing for secondary school admission. Topic category: "${catMap[currentCategory]}". Also provide one brief answering tip.`;
+
+        const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: {
+                    type: "OBJECT",
+                    properties: {
+                        question: { type: "STRING" },
+                        hint: { type: "STRING" }
+                    },
+                    required: ["question", "hint"]
+                }
+            }
+        };
+
+        try {
+            const result = await callGeminiWithRetry(payload);
+            const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (rawText) {
+                const parsed = JSON.parse(rawText);
+                currentQuestionText = parsed.question;
+                appendTeacherQuestionBubble(parsed.question, parsed.hint);
+            } else {
+                throw new Error("Empty AI response");
+            }
+        } catch (error) {
+            // 若處於離線或無 API Key 環境，使用本地精選備用題庫無縫接軌
+            const backupPool = {
+                yue: {
+                    self: [
+                        { question: "同學，如果用三個詞語形容你自己，你會揀邊三個？點解？", hint: "陳Sir貼士：揀三個正面特質（例如樂觀、有責任感、好奇心強），每個特質配一個簡短生活例子。" },
+                        { question: "平時放假或者放學之後，你最鍾意做啲咩？呢個習慣對你有咩幫助？", hint: "陳Sir貼士：避免只講打機或睇電視，可以分享閱讀、運動、做義工或同家人相處嘅收穫。" }
+                    ],
+                    school: [
+                        { question: "喺小學六年入面，邊一次學習經歷或者比賽令你最難忘？你喺入面學到啲咩？", hint: "陳Sir貼士：用「經過 -> 遇到嘅困難 -> 點樣克服 -> 學到嘅道理」結構去講會好有條理！" }
+                    ],
+                    situational: [
+                        { question: "如果你發現好朋友喺測驗嘅時候偷睇隔離同學嘅試卷，事後你會點樣同佢傾？", hint: "陳Sir貼士：展現誠實正直嘅價值觀，同時顧及朋友感受，勸導佢下次靠自己努力。" }
+                    ],
+                    news: [
+                        { question: "香港近年好鼓勵市民做運動同注重身心健康，你平時有冇做運動嘅習慣？點解運動對中學生咁重要？", hint: "陳Sir貼士：可以從強健體魄、減輕讀書壓力、認識新朋友幾個角度去回答。" }
+                    ]
+                },
+                en: {
+                    self: [
+                        { question: "If you could describe yourself in three words, what would they be and why?", hint: "Mr. Chan's Tip: Pick three positive adjectives (e.g., curious, helpful, hardworking) and give a short example for each." }
+                    ],
+                    school: [
+                        { question: "What is your proudest achievement in primary school so far, and how did you achieve it?", hint: "Mr. Chan's Tip: Describe the goal, the effort you put in, and what you learned from the experience." }
+                    ],
+                    situational: [
+                        { question: "Suppose you accidentally broke a vase in the classroom when nobody was around. What would you do?", hint: "Mr. Chan's Tip: Emphasize honesty, taking responsibility, and apologizing to the teacher right away." }
+                    ],
+                    news: [
+                        { question: "Reading books is a great habit, yet many students prefer watching short videos. Why do you think reading is still important?", hint: "Mr. Chan's Tip: Mention improving vocabulary, concentration, and imagination." }
+                    ]
+                }
+            };
+            const list = backupPool[currentLang][currentCategory] || [defaultQuestions[currentLang][currentCategory]];
+            const chosen = list[Math.floor(Math.random() * list.length)];
+            currentQuestionText = chosen.question;
+            appendTeacherQuestionBubble(chosen.question, chosen.hint);
+        } finally {
+            btnNew.disabled = false;
+            btnNew.classList.remove('opacity-60');
+            statusEl.innerText = t.statusOnline;
+        }
+    }
+
+    async function submitAnswer() {
+        stopAudio();
+        const textarea = document.getElementById('student-answer');
+        const answer = textarea.value.trim();
+        if (!answer) {
+            showToast(currentLang === 'yue' ? '請先輸入或講出你嘅回答！' : 'Please type or speak your answer first!', 'error');
+            textarea.focus();
+            return;
+        }
+
+        if (isRecording && recognition) {
+            recognition.stop();
+        }
+
+        // 顯示學生氣泡並清空輸入框
+        appendStudentAnswerBubble(answer);
+        textarea.value = '';
+        textarea.style.height = 'auto';
+
+        const btnSubmit = document.getElementById('btn-submit');
+        const statusEl = document.getElementById('status-text');
+        const t = uiText[currentLang];
+
+        btnSubmit.disabled = true;
+        btnSubmit.classList.add('opacity-60');
+        statusEl.innerText = t.statusTyping;
+
+        const prompt = currentLang === 'yue'
+            ? `你係香港「通德學校陳Sir」，正在指導小六學生練習升中面試。
+面試題目：「${currentQuestionText}」
+學生回答：「${answer}」
+請以親切鼓勵、專業具體的香港廣東話口語點評學生的回答，並提供一份適合小六學生程度的高分標準答案示範（約 60-100 字，自然得體、有禮貌）以及 3 個加分詞彙。`
+            : `You are Mr. Chan from Tong Tak School in Hong Kong, coaching a Primary 6 student for secondary school interviews.
+Interview Question: "${currentQuestionText}"
+Student's Answer: "${answer}"
+Please evaluate the student's answer warmly and constructively in English, and provide a natural, polite high-scoring model answer (around 50-80 words) plus 3 useful vocabulary words/phrases.`;
+
+        const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: {
+                    type: "OBJECT",
+                    properties: {
+                        score: { type: "INTEGER" },
+                        strengths: { type: "STRING" },
+                        improvements: { type: "STRING" },
+                        modelAnswer: { type: "STRING" },
+                        vocab: {
+                            type: "ARRAY",
+                            items: { type: "STRING" }
+                        }
+                    },
+                    required: ["score", "strengths", "improvements", "modelAnswer", "vocab"]
+                }
+            }
+        };
+
+        try {
+            const result = await callGeminiWithRetry(payload);
+            const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (rawText) {
+                const parsed = JSON.parse(rawText);
+                appendFeedbackBubble(parsed);
+            } else {
+                throw new Error("Empty feedback response");
+            }
+        } catch (error) {
+            // 本地備用即時評分回饋，確保任何環境下都有標準答案與朗讀示範
+            const fallbackFeedback = currentLang === 'yue' ? {
+                score: 82,
+                strengths: "你能夠勇敢表達自己嘅諗法，態度真誠有禮，內容亦切合題目方向！",
+                improvements: "建議開頭先講「陳Sir你好」，並加上一個具體嘅生活例子支持論點，會更加有說服力。",
+                modelAnswer: "陳Sir你好！我係來自通德學校嘅學生，我性格開朗而且好有責任感。平時我最鍾意參加團隊運動，因為喺練習同比賽嘅過程入面，我學識點樣同隊友互相配合，就算遇到困難都唔會輕易放棄。我希望升上中學之後，可以繼續發揮呢份堅持嘅精神。",
+                vocab: ["有責任感", "互相配合", "堅持不懈"]
+            } : {
+                score: 84,
+                strengths: "You expressed your ideas clearly and showed a positive attitude toward the question!",
+                improvements: "Try starting with a polite greeting like 'Good morning, Mr. Chan' and adding a specific personal example to make your answer stand out.",
+                modelAnswer: "Good morning, Mr. Chan! I am a cheerful and responsible student. In my free time, I enjoy reading and playing team sports. Through sports, I have learned the importance of teamwork and perseverance when facing challenges. I hope to bring this positive spirit to my new secondary school.",
+                vocab: ["responsible", "perseverance", "teamwork"]
+            };
+            appendFeedbackBubble(fallbackFeedback);
+        } finally {
+            btnSubmit.disabled = false;
+            btnSubmit.classList.remove('opacity-60');
+            statusEl.innerText = t.statusOnline;
+        }
+    }
+
+    // ==========================================
+    // 6. 粵語 / 英語 秒速真人語音朗讀引擎 (跨平台兼容)
+    // ==========================================
+        // 6. 粵語 / 英語 秒速真人語音朗讀引擎 (跨平台兼容)
+        // ==========================================
+        function stopAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            currentUtterance = null;
+            if (activeSpeakBtnId) {
+                const btn = document.getElementById(activeSpeakBtnId);
+                if (btn) {
+                    const icon = btn.querySelector('.speak-icon');
+                    const wave = btn.querySelector('.speaking-bars');
+                    if (icon) icon.classList.remove('hidden');
+                    if (wave) wave.classList.add('hidden');
+                }
+                activeSpeakBtnId = null;
+            }
+        }
+
+        // 智能挑選最適合的香港粵語 / 英語聲線
+        function getBestVoice(langCode) {
+            if (!availableVoices.length && 'speechSynthesis' in window) {
+                availableVoices = window.speechSynthesis.getVoices();
+            }
+            if (langCode === 'yue') {
+                // 優先順序：香港粵語 (zh-HK / Sin-Ji / Hi-Fi / WanLung / HiuGaai) -> 廣東話 -> 繁體中文
+                return availableVoices.find(v => v.lang.toLowerCase() === 'zh-hk')
+                    || availableVoices.find(v => v.lang.toLowerCase().includes('hk') || v.name.includes('Cantonese') || v.name.includes('Hong Kong') || v.name.includes('Sin-Ji') || v.name.includes('HiuGaai') || v.name.includes('WanLung'))
+                    || availableVoices.find(v => v.lang.toLowerCase().startsWith('zh'));
+            } else {
+                // 優先順序：自然英語 (en-GB / en-US / Daniel / Samantha / Google UK/US)
+                return availableVoices.find(v => v.lang.toLowerCase() === 'en-gb' && (v.name.includes('Google') || v.name.includes('Daniel') || v.name.includes('Natural')))
+                    || availableVoices.find(v => v.lang.toLowerCase() === 'en-us' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural')))
+                    || availableVoices.find(v => v.lang.toLowerCase().startsWith('en'));
+            }
+        }
+
+        function speakText(textElementId, btnId) {
+            const wasSameBtn = (activeSpeakBtnId === btnId);
+            stopAudio();
+            if (wasSameBtn) return;
+
+            const textEl = document.getElementById(textElementId);
+            const btnEl = document.getElementById(btnId);
+            if (!textEl || !btnEl) return;
+
+            if (!('speechSynthesis' in window)) {
+                showToast(currentLang === 'yue' ? '你嘅瀏覽器暫不支援語音朗讀，建議使用 Safari 或 Chrome。' : 'Speech synthesis not supported in this browser.', 'error');
+                return;
+            }
+
+            // 確保按鈕內有聲波圖示結構
+            if (!btnEl.querySelector('.speaking-bars')) {
+                const oldIcon = btnEl.querySelector('i');
+                if (oldIcon) oldIcon.classList.add('speak-icon');
+                const waveSpan = document.createElement('span');
+                waveSpan.className = 'speaking-bars hidden flex items-center gap-0.5 mr-0.5';
+                waveSpan.innerHTML = '<span></span><span></span><span></span>';
+                btnEl.insertBefore(waveSpan, btnEl.firstChild);
+            }
+
+            activeSpeakBtnId = btnId;
+            const iconEl = btnEl.querySelector('.speak-icon');
+            const waveEl = btnEl.querySelector('.speaking-bars');
+
+            const setPlayingUI = (playing) => {
+                if (playing) {
+                    if (iconEl) iconEl.classList.add('hidden');
+                    if (waveEl) waveEl.classList.remove('hidden');
+                } else {
+                    if (iconEl) iconEl.classList.remove('hidden');
+                    if (waveEl) waveEl.classList.add('hidden');
+                }
+            };
+
+            const textToRead = textEl.innerText.trim();
+            if (!textToRead) return;
+
+            // 先執行 cancel 解除部分手機 Safari 語音卡死狀態
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            currentUtterance = utterance; // 保持全域參照避免提早中斷
+
+            const bestVoice = getBestVoice(currentLang);
+            if (bestVoice) {
+                utterance.voice = bestVoice;
+                utterance.lang = bestVoice.lang;
+            } else {
+                utterance.lang = currentLang === 'yue' ? 'zh-HK' : 'en-GB';
+            }
+
+            // 調整語速與音調，令「陳Sir」把聲更自然親切
+            utterance.rate = currentLang === 'yue' ? 0.95 : 0.92;
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+
+            setPlayingUI(true);
+
+            utterance.onstart = () => {
+                setPlayingUI(true);
+            };
+
+            utterance.onend = () => {
+                stopAudio();
+            };
+
+            utterance.onerror = (e) => {
+                if (e.error !== 'interrupted' && e.error !== 'canceled') {
+                    showToast(
+                        currentLang === 'yue'
+                            ? '無法發聲，請檢查手機靜音鍵是否已開啟，或調高媒體音量。'
+                            : 'Audio failed. Please check device mute switch and volume.',
+                        'error'
+                    );
+                }
+                stopAudio();
+            };
+
+            // iOS Safari 兼容性：延遲 50ms 確保 cancel() 完成後立即發聲
+            setTimeout(() => {
+                window.speechSynthesis.speak(utterance);
+                // 修復部分 Chrome/Android 長句子播到一半停頓的 bug
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                }
+            }, 50);
+        }
+
+        // ==========================================
+        // 7. 學生語音輸入回答 (Web Speech API)
+        // ==========================================
+        function toggleSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast(
+                    currentLang === 'yue'
+                        ? '此瀏覽器不支援語音輸入，請直接打字（建議使用 Chrome 或 Safari）。'
+                        : 'Speech recognition not supported here. Please type your answer.',
+                    'error'
+                );
+                return;
+            }
+
+            const btnMic = document.getElementById('btn-mic');
+            if (isRecording && recognition) {
+                recognition.stop();
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = currentLang === 'yue' ? 'zh-HK' : 'en-US';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            const textarea = document.getElementById('student-answer');
+            const initialText = textarea.value;
+
+            recognition.onstart = () => {
+                isRecording = true;
+                btnMic.classList.add('recording-pulse', 'bg-rose-500', 'text-white', 'border-rose-500');
+                btnMic.classList.remove('bg-white', 'text-slate-600');
+                showToast(currentLang === 'yue' ? '正在聆聽你講嘢... 講完再撳一次咪高峰停止' : 'Listening... Tap mic again to stop', 'info');
+            };
+
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = 0; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                textarea.value = initialText + (initialText ? ' ' : '') + transcript;
+                textarea.style.height = 'auto';
+                textarea.style.height = Math.min(textarea.scrollHeight, 112) + 'px';
+            };
+
+            recognition.onerror = (event) => {
+                if (event.error !== 'aborted') {
+                    showToast(currentLang === 'yue' ? '錄音發生錯誤，請檢查麥克風權限。' : 'Microphone error.', 'error');
+                }
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                btnMic.classList.remove('recording-pulse', 'bg-rose-500', 'text-white', 'border-rose-500');
+                btnMic.classList.add('bg-white', 'text-slate-600');
+            };
+
+            recognition.start();
+        }
+
+        // ==========================================
+        // 8. 輸入框自動高度與 Enter 發送快捷鍵 + 頁面初始化
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.getElementById('student-answer');
+            if (textarea) {
+                textarea.addEventListener('input', function () {
+                    this.style.height = 'auto';
+                    this.style.height = Math.min(this.scrollHeight, 112) + 'px';
+                });
+
+                textarea.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        submitAnswer();
+                    }
+                });
+            }
+
+            // 初始化開門三步曲標籤，完成禮儀後自動載入第一條面試題目
+            updateEtiquetteLabels();
+        });
+    </script>
+</body>
+</html>
